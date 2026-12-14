@@ -443,39 +443,8 @@
         if (isApiAvailable && castContext) return Promise.resolve(true);
         if (scriptLoadingPromise) return scriptLoadingPromise;
 
-        scriptLoadingPromise = new Promise((resolve) => {
-            if (window.cast && window.cast.framework) {
-                isApiAvailable = true;
-                castContext = cast.framework.CastContext.getInstance();
-                return resolve(true);
-            }
-
-            window._resolveCastSdkReady = (avail) => resolve(Boolean(avail));
-
-            const existing = document.querySelector('script[src*="cast_sender.js"]');
-            if (existing) {
-                setTimeout(() => resolve(window.spokesCast.isAvailable()), 1000);
-                return;
-            }
-
-            const script = document.createElement('script');
-            script.src = 'https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1';
-            script.async = true;
-            script.defer = true;
-            script.onerror = () => {
-                console.warn('[Spokes Cast] Google Cast Sender SDK failed to load (offline or blocked).');
-                resolve(false);
-            };
-            document.head.appendChild(script);
-
-            // Fallback timeout if Google callback never fires (e.g. adblocker, unsupported browser)
-            setTimeout(() => {
-                if (window._resolveCastSdkReady) {
-                    window._resolveCastSdkReady(window.spokesCast.isAvailable());
-                    window._resolveCastSdkReady = null;
-                }
-            }, 4000);
-        });
+        // This build never loads the Cast SDK from gstatic.com.
+        scriptLoadingPromise = Promise.resolve(false);
 
         return scriptLoadingPromise;
     }

@@ -42,7 +42,7 @@ verificationCodeTimeout = 10
 initScore = 2000
 logPostOnly = true
 origin = ""{publicUrl}""
-staticBaseUrl = ""https://cdn.casbin.org""
+staticBaseUrl = ""{publicUrl.TrimEnd('/')}/casdoor-cdn""
 isDemoMode = false
 batchSize = 100
 enableErrorMask = false
@@ -68,7 +68,7 @@ isUsernameLowered = true
             organizations = new[]
             {
                 new { owner = "admin", name = "built-in", displayName = "Built-in", logo = "", favicon = "", hasPrivilegeConsent = false, passwordType = "bcrypt", passwordSalt = emptySalt, passwordOptions = new[] { "AtLeast6" }, languages = new[] { "en", "fr", "es", "de" }, accountItems = new object[] { }, tags = new string[] { }, countryCodes = new string[] { }, defaultApplication = "", websiteUrl = "", defaultAvatar = "" },
-                new { owner = "admin", name = "spokes-org", displayName = parameters.CompanyName, logo = parameters.FixedLogoUrl, favicon = parameters.FixedFaviconUrl, hasPrivilegeConsent = true, passwordType = "bcrypt", passwordSalt = emptySalt, passwordOptions = new[] { "AtLeast6" }, languages = new[] { "en", "fr", "es", "de" }, accountItems = new object[] { }, tags = new string[] { }, countryCodes = new string[] { }, defaultApplication = "spokes", websiteUrl = "https://www.spokes.sh", defaultAvatar = "https://cdn.casbin.org/img/casbin.svg" }
+                new { owner = "admin", name = "spokes-org", displayName = parameters.CompanyName, logo = parameters.FixedLogoUrl, favicon = parameters.FixedFaviconUrl, hasPrivilegeConsent = true, passwordType = "bcrypt", passwordSalt = emptySalt, passwordOptions = new[] { "AtLeast6" }, languages = new[] { "en", "fr", "es", "de" }, accountItems = new object[] { }, tags = new string[] { }, countryCodes = new string[] { }, defaultApplication = "spokes", websiteUrl = "https://www.spokes.sh", defaultAvatar = parameters.PublicUrl.TrimEnd('/') + "/casdoor-cdn/img/casbin.svg" }
             },
             users = new[]
             {

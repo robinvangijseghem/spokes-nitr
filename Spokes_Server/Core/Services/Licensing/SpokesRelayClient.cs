@@ -78,6 +78,9 @@ public class SpokesRelayClient
         _logger = logger;
     }
 
+    /// <summary>Not a const, so the code after the check stays valid and upstream changes still merge.</summary>
+    private static readonly bool RelayRemoved = true;
+
     public static bool IsLicenseProblemCode(string? code) =>
         string.Equals(code, "TRIAL_EXPIRED", StringComparison.OrdinalIgnoreCase) ||
         string.Equals(code, "LICENSE_EXPIRED", StringComparison.OrdinalIgnoreCase) ||
@@ -94,7 +97,7 @@ public class SpokesRelayClient
             return uri.GetLeftPart(UriPartial.Authority).TrimEnd('/');
         }
 
-        return "https://push.spokes.sh";
+        return "https://relay.invalid";
     }
 
     public string ResolveEndpointUrl(string relativePath, string? explicitOverrideConfigKey = null)
@@ -209,6 +212,17 @@ public class SpokesRelayClient
         CancellationToken cancellationToken,
         TimeSpan? timeout)
     {
+        if (RelayRemoved)
+        {
+            return new SpokesRelayResponse
+            {
+                StatusCode = System.Net.HttpStatusCode.ServiceUnavailable,
+                RawBody = string.Empty,
+                Code = "RELAY_REMOVED",
+                Detail = "The vendor relay is removed from this build."
+            };
+        }
+
         var httpClient = _httpClientFactory.CreateClient(HttpClientName);
 
         using var timeoutCts = timeout.HasValue

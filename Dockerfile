@@ -22,6 +22,14 @@ WORKDIR "/src/Spokes_Server"
 
 
 
+# Files Casdoor would otherwise load from cdn.casbin.org, fetched once at build time
+FROM build AS casdoor-cdn
+RUN set -eu; for f in img/favicon.png img/casbin.svg img/casdoor.png img/casdoor-logo_1185x256.png \
+      img/casdoor-logo_1185x256_dark.png img/captcha_default.png site/casdoor/manifest.json \
+      flag-icons/US.svg flag-icons/FR.svg flag-icons/ES.svg flag-icons/DE.svg; do \
+      curl -fsS --create-dirs -o "/cdn/$f" "https://cdn.casbin.org/$f"; \
+    done
+
 # Publish the application
 FROM build AS publish
 ARG APP_VERSION
@@ -50,11 +58,11 @@ COPY --from=livekit /livekit-server .
 
 # Copy Casdoor binary from the specific version image
 COPY --from=casdoor / /app/casdoor
+COPY --from=casdoor-cdn /cdn /app/casdoor/web/build/casdoor-cdn
 
 # Copy Supervisor configuration and entrypoint script
 COPY supervisord.conf .
 COPY entrypoint.sh .
-COPY wan_ip_monitor.sh .
-RUN chmod +x entrypoint.sh wan_ip_monitor.sh
+RUN chmod +x entrypoint.sh
 
 ENTRYPOINT ["/bin/bash", "/app/entrypoint.sh"]

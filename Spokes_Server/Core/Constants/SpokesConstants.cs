@@ -2,9 +2,9 @@ namespace Spokes_Server.Core.Constants;
 
 public static class SpokesConstants
 {
-    public const string PushRelayUrl = "https://push.spokes.sh/api/relay-push";
-    public const string GifRelayUrl = "https://push.spokes.sh/api/relay-gif";
-    public const string TelemetryRelayUrl = "https://push.spokes.sh/api/relay-telemetry";
+    public const string PushRelayUrl = "https://relay.invalid/api/relay-push";
+    public const string GifRelayUrl = "https://relay.invalid/api/relay-gif";
+    public const string TelemetryRelayUrl = "https://relay.invalid/removed";
 
     public const string LicensePublicKeyPem = @"-----BEGIN RSA PUBLIC KEY-----
 MIIBCgKCAQEAvVU8XQ1jra44+p7gvCmKPH9WgNBGLU0uwlFGJXMrlVmlHg770NsH

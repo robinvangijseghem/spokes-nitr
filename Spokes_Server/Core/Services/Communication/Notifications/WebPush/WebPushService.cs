@@ -88,8 +88,11 @@ public class WebPushService : IWebPushService
             systemLog);
     }
 
+    /// <summary>This build sends no push notifications, native or web.</summary>
+    private static readonly bool PushRemoved = true;
+
     public string GetVapidPublicKey()
-        => _companyProfile.Get()?.VapidPublicKey ?? string.Empty;
+        => PushRemoved ? string.Empty : _companyProfile.Get()?.VapidPublicKey ?? string.Empty;
 
     public bool IsConfigured
     {
@@ -106,6 +109,8 @@ public class WebPushService : IWebPushService
 
     public async Task SendNotificationAsync(PushNotificationRequest request, CancellationToken cancellationToken)
     {
+        if (PushRemoved) return;
+
         var profile = _companyProfile.Get();
         if (profile == null || string.IsNullOrEmpty(profile.VapidPublicKey) || string.IsNullOrEmpty(profile.VapidPrivateKey))
         {
@@ -345,6 +350,8 @@ public class WebPushService : IWebPushService
 
     public async Task<TestNotificationResult> SendDeviceTestNotificationAsync(DeviceTestNotificationRequest request, CancellationToken cancellationToken = default)
     {
+        if (PushRemoved) throw new DomainException("Push notifications are removed from this server.", "PUSH_REMOVED");
+
         var profile = _companyProfile.Get();
         if (profile == null || string.IsNullOrEmpty(profile.VapidPublicKey) || string.IsNullOrEmpty(profile.VapidPrivateKey))
             throw new DomainException("VAPID keys not configured on server.", "VAPID_NOT_CONFIGURED");
@@ -440,6 +447,8 @@ public class WebPushService : IWebPushService
         PushNotificationRequest request,
         CancellationToken cancellationToken)
     {
+        if (PushRemoved) return Task.CompletedTask;
+
         var pushSubscription = new PushSubscription
         {
             Endpoint = sub.PushEndpoint,

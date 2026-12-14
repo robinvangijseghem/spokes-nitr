@@ -185,8 +185,11 @@ public class CasdoorDatabaseMigrator
                     }
 
                     var updateOrgCmd = connection.CreateCommand();
-                    updateOrgCmd.CommandText = "UPDATE `organization` SET display_name = $displayName, logo = $logo, favicon = $favicon, has_privilege_consent = 1, website_url = 'https://www.spokes.sh', default_avatar = 'https://cdn.casbin.org/img/casbin.svg', account_items = $accountItems, nav_items = $navItems, widget_items = $widgetItems WHERE name = 'spokes-org'";
+                    updateOrgCmd.CommandText = "UPDATE `organization` SET display_name = $displayName, logo = $logo, favicon = $favicon, has_privilege_consent = 1, website_url = 'https://www.spokes.sh', default_avatar = $defaultAvatar, account_items = $accountItems, nav_items = $navItems, widget_items = $widgetItems WHERE name = 'spokes-org'";
                     updateOrgCmd.Parameters.AddWithValue("$displayName", options.CompanyName);
+                    updateOrgCmd.Parameters.AddWithValue("$defaultAvatar", Uri.TryCreate(options.FixedLogoUrl, UriKind.Absolute, out var logoUrl)
+                        ? new Uri(logoUrl, "/casdoor-cdn/img/casbin.svg").ToString()
+                        : "/casdoor-cdn/img/casbin.svg");
                     updateOrgCmd.Parameters.AddWithValue("$logo", options.FixedLogoUrl);
                     updateOrgCmd.Parameters.AddWithValue("$favicon", options.FixedFaviconUrl);
                     updateOrgCmd.Parameters.AddWithValue("$accountItems", accountItems?.ToJsonString() ?? "[]");

@@ -284,7 +284,6 @@ public static class ServiceCollectionExtensions
             {
                 AllowAutoRedirect = false
             });
-        services.AddHostedService<TelemetryBackgroundService>();
         services.AddHostedService<NotificationQueueBackgroundService>();
         services.AddHostedService<ServerUpdateService>();
         services.AddHostedService<TempFileCleanupBackgroundService>();

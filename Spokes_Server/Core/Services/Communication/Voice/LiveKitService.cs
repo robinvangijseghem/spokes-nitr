@@ -272,10 +272,22 @@ port: {voicePort}
 rtc:
   tcp_port: {fallbackPort}
   udp_port: {udpPortSpec}
-  use_external_ip: true
+  use_external_ip: false
+{BuildAddressYaml()}
 keys:
   {systemConfig.LiveKitApiKey}: {systemConfig.LiveKitApiSecret}
 {webhookYaml}{loggingYaml}";
+    }
+
+    /// <summary>
+    /// VPN only build: never look up the public address. The STUN entry points at nothing, because
+    /// without one LiveKit sends clients to Google's servers.
+    /// </summary>
+    internal string BuildAddressYaml()
+    {
+        var nodeIp = GetSetting("Spokes_Voice_Node_IP");
+        var node = System.Net.IPAddress.TryParse(nodeIp, out var address) ? $"  node_ip: {address}\n" : string.Empty;
+        return node + "  stun_servers:\n    - 127.0.0.1:3478";
     }
 
     internal string ResolveInternalWebhookUrl()

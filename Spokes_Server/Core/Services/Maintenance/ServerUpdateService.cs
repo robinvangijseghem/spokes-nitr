@@ -73,7 +73,8 @@ public class ServerUpdateService : BackgroundService
         }
 
         CurrentVersion = LicenseValidationService.AppVersion;
-        Channel = _versionMetadata.Channel;
+        // Updated by rebuilding from source, so never ask ghcr.io.
+        Channel = "unknown";
     }
 
     private string? GetWatchtowerToken() =>

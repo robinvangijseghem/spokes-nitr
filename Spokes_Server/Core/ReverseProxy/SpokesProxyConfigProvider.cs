@@ -85,6 +85,14 @@ public class SpokesProxyConfigProvider : IProxyConfigProvider, IDisposable
                 AuthorizationPolicy = "Anonymous",
                 Match = new RouteMatch { Path = "/assets/{**catch-all}" }
             });
+            // Casdoor's CDN files, served by Casdoor itself (see the Dockerfile).
+            yarpRoutes.Add(new RouteConfig
+            {
+                RouteId = "casdoorRoute_Cdn",
+                ClusterId = "casdoorCluster",
+                AuthorizationPolicy = "Anonymous",
+                Match = new RouteMatch { Path = "/casdoor-cdn/{**catch-all}" }
+            });
             yarpRoutes.Add(new RouteConfig
             {
                 RouteId = "casdoorRoute_Api",
