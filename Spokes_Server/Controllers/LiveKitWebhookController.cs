@@ -95,7 +95,7 @@ public class LiveKitWebhookController : SpokesControllerBase
         try
         {
             var receiver = new WebhookReceiver(apiKey, apiSecret);
-            webhookEvent = receiver.Receive(body, authHeader);
+            webhookEvent = receiver.Receive(body, authHeader, ignoreUnknownFields: true);
         }
         catch (SecurityTokenException ex)
         {
